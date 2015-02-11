@@ -1,3 +1,7 @@
+## General project structure
+
+//TODO
+
 ## Maven dependencies
 In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ```xml
@@ -41,23 +45,23 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
             <snapshots><enabled>true</enabled></snapshots>
         </repository>
 ```
-Some small examples: 
+
+## Solr configuration
+
+//TODO
+
+## Examples
+ 
+//TODO
   - [How to create a ModelObject](create-modelobject)How to create a ModelObject (what is allowed on a ModelObject)
   - How to save
   - How read from a SQL - database
   - How search in a SQL - database
   - How search in a NoSQL - database
 
+## NoJPA Annotations 
 
-Solr configuration
-
-General project structure
-
-Simple Address-book
-
-Complex address-book
-
-NoJPA - annotations 
+//TODO
 @Column 
 @DbStrip
 @UrlLocator
@@ -65,11 +69,20 @@ NoJPA - annotations
 @Pre/PostLifenessListeners
 @Pre/PostMethodListeners
 
-Top 5 of the most coolest features :-) 
+## Project Samples
+//TODO
+### Simple Address-book
+//TODO
+### Complex address-book
+//TODO
 
-JSonMapper
+## TOP 5 Coolest features
+//TODO
 
-The future and history of NoJPA
+## JSonMapper
+//TODO
+
+## The future and history of NoJPA
  - Why is it interfaces
  - 
 
