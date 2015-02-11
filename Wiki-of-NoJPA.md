@@ -3,7 +3,7 @@ Welcome to NoJPA
 Maven dependencies - what to write? 
 
 Some small examples: 
-  - How to create a ModelObject (what is allowed on a ModelObject)
+  - [How to create a ModelObject](create-modelobject)How to create a ModelObject (what is allowed on a ModelObject)
   - How to save
   - How read from a SQL - database
   - How search in a SQL - database
