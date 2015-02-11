@@ -1,6 +1,7 @@
 ## Maven dependencies
 In order to use NoJPA simply add these dependencies to your `pom.xml` file:
-`        <!-- nojpa -->
+```xml
+        <!-- nojpa -->
         <dependency>
             <groupId>nojpa</groupId>
             <artifactId>nojpa_orm</artifactId>
@@ -30,13 +31,16 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
                     <artifactId>solr-core</artifactId>
                 </exclusion>
             </exclusions>
-        </dependency>`
-`<repository>
+        </dependency>
+```
+```xml
+<repository>
             <id>nojpaRepository</id>
             <name>NoJPA repository</name>
             <url>http://maven.less-is-more.dk</url>
             <snapshots><enabled>true</enabled></snapshots>
-        </repository>`
+        </repository>
+```
 Some small examples: 
   - [How to create a ModelObject](create-modelobject)How to create a ModelObject (what is allowed on a ModelObject)
   - How to save
