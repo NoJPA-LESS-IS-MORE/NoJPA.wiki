@@ -53,6 +53,7 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ## Examples
  
 //TODO
+
   - How to create a ModelObject (what is allowed on a ModelObject)
   - How to save
   - How read from a SQL - database
@@ -62,6 +63,7 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ## NoJPA Annotations 
 
 //TODO
+
 - @Column 
 - @DbStrip
 - @UrlLocator
@@ -70,16 +72,22 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 - @Pre/PostMethodListeners
 
 ## Project Samples
+
 //TODO
+
 ##### Simple Address-book
+
 //TODO
 ##### Complex Address-book
+
 //TODO
 
 ## TOP 5 Coolest features
+
 //TODO
 
-## JSonMapper
+## JSONMapper
+
 //TODO
 
 ## The future and history of NoJPA
