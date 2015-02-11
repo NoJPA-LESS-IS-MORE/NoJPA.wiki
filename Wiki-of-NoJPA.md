@@ -38,7 +38,7 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
         </dependency>
 ```
 ```xml
-<repository>
+        <repository>
             <id>nojpaRepository</id>
             <name>NoJPA repository</name>
             <url>http://maven.less-is-more.dk</url>
