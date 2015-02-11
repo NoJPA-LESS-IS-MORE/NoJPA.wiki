@@ -1,7 +1,42 @@
-Welcome to NoJPA
-
-Maven dependencies - what to write? 
-
+## Maven dependencies
+In order to use NoJPA simply add these dependencies to your `pom.xml` file:
+`        <!-- nojpa -->
+        <dependency>
+            <groupId>nojpa</groupId>
+            <artifactId>nojpa_orm</artifactId>
+            <version>0.1-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.solr</groupId>
+                    <artifactId>solr-solrj</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.apache.solr</groupId>
+                    <artifactId>solr-core</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>nojpa</groupId>
+            <artifactId>nojpa_spring</artifactId>
+            <version>0.1-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.solr</groupId>
+                    <artifactId>solr-solrj</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.apache.solr</groupId>
+                    <artifactId>solr-core</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>`
+`<repository>
+            <id>nojpaRepository</id>
+            <name>NoJPA repository</name>
+            <url>http://maven.less-is-more.dk</url>
+            <snapshots><enabled>true</enabled></snapshots>
+        </repository>`
 Some small examples: 
   - [How to create a ModelObject](create-modelobject)How to create a ModelObject (what is allowed on a ModelObject)
   - How to save
