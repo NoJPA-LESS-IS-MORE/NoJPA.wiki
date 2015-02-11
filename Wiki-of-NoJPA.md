@@ -12,6 +12,8 @@ Some small examples:
 
 Solr configuration
 
+General project structure
+
 Simple Address-book
 
 Complex address-book
