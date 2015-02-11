@@ -62,12 +62,12 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ## NoJPA Annotations 
 
 //TODO
-@Column 
-@DbStrip
-@UrlLocator
-@UrlPrinter 
-@Pre/PostLifenessListeners
-@Pre/PostMethodListeners
+- @Column 
+- @DbStrip
+- @UrlLocator
+- @UrlPrinter 
+- @Pre/PostLifenessListeners
+- @Pre/PostMethodListeners
 
 ## Project Samples
 //TODO
