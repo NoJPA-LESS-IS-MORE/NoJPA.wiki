@@ -71,9 +71,9 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 
 ## Project Samples
 //TODO
-###### Simple Address-book
+##### Simple Address-book
 //TODO
-###### Complex address-book
+##### Complex address-book
 //TODO
 
 ## TOP 5 Coolest features
