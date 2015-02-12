@@ -105,7 +105,8 @@ So you could use a method like this to save changes to your model objects:
 
 - @Column   
 This annotation will change the default length of a column. (**Default = 32 chars**)  
-Simply write how many chars would you like the column to store: `@Column(length = 20000)`  
+Simply write how many chars would you like the column to store:  
+`@Column(length = 20000)`  
 This annotation is placed inside your model object interface  
 ```Java
 public interface User extends ModelObjectInterface {
