@@ -1,6 +1,9 @@
 ## General project structure
 
 //TODO
+Business PDF about [NoJPA](http://www.less-is-more.dk/nojpa2014.pdf)
+
+
 
 ## Maven dependencies
 In order to use NoJPA simply add these dependencies to your `pom.xml` file:
@@ -95,7 +98,6 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ## The future and history of NoJPA
  - Why is it interfaces
  - 
-
 
 
 
