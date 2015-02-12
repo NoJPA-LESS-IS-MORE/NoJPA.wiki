@@ -57,7 +57,7 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
   - How to create a ModelObject (what is allowed on a ModelObject)
   - How to create the database
   - How to alter the database, when running in production
-  - How to save
+  - How to save a ModelObject to SQL and NoSQL database
   - How read from a SQL - database
   - How search in a SQL - database
   - How search in a NoSQL - database
