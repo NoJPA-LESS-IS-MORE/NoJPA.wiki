@@ -3,8 +3,6 @@
 //TODO
 Business PDF about [NoJPA](http://www.less-is-more.dk/nojpa2014.pdf)
 
-
-
 ## Maven dependencies
 In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ```xml
@@ -78,7 +76,7 @@ public interface User extends ModelObjectInterface {
 
 }
 ```
-//TODO Allowed types
+**Allowed types** inside a ModelObject are `String`, `Enum`, `long`, `double`, `float`, `int` and their respective arrays`[]`.
 
 ######  - How to create the database
 ######  - How to alter the database, when running in production
@@ -89,13 +87,30 @@ Saving (and Updating) in NoJPA is pretty straightforward. Simply use a static me
 - To save in a NoSQL database: `ModelObjectSearchService.put(modelObject);`  
 So you could use a method like this to save changes to your model objects:  
 ```Java
-    private void save(TagGraph tagGraph) {
-        ModelObjectService.save(tagGraph);
-        ModelObjectSearchService.put(tagGraph);
+    private void save(User user) {
+        ModelObjectService.save(user);
+        ModelObjectSearchService.put(user);
     }
 ```
 
 ######  - How search in a SQL - database
+
+First of all you need to "mock" the ModelObject class of the table you want to search in:  
+`User mUser = MQL.mock(User.class);`  
+Afterwards you write the query. The simplest query to find a user by name would look like this:  
+`MQL.select(mUser).where(mUser.getName(), MQL.Comp.EQUAL, "Bob")`  
+This query is pretty self-explanatory. You `.select` from the `user` table, and use the `.where` to write your constraint, to get only user with the name Bob. And finally with `.getList()` you specify that you want to receive a list of users.  
+
+**Query finishers**
+You **must** finish your query chain with one of these methods:  
+-`.getList()` Returns a list of your ModelObjects.  
+-`.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
+-`.getArray()` Returns an array of your ModelObjects.  
+-`.getSum(long mock)`  
+-`.getCount()`  
+-`.getMax()`  
+-`.getLimitResultSet()`  
+-`.getSelectSQLStatement()`  
 
 ######  - How search in a NoSQL - database
 
