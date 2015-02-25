@@ -1,8 +1,5 @@
 ## General project structure
 
-//TODO
-Business PDF about [NoJPA](http://www.less-is-more.dk/nojpa2014.pdf)
-
 ## Maven dependencies
 In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ```xml
@@ -49,7 +46,152 @@ In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 
 ## Solr configuration
 
-//TODO
+In order to use a Solr database along with NoJPA, you'll have to configure it first.  
+First of all start from updating your `pom.xml` with these dependencies:
+
+```xml
+        <!-- solrj dependencies -->
+        <dependency>
+            <groupId>org.apache.solr</groupId>
+            <artifactId>solr-core</artifactId>
+            <version>${solr.version}</version>
+        </dependency>
+
+        <!-- properties -->
+    <properties>
+        <solr.version>4.9.0</solr.version>
+    </properties>
+```
+
+You'll also need to place your solr core config directory inside a resources folder.  
+ Inside this config directory (lets say core name: `nojpa` and we placed it in `frontend/src/main/resources/solr`)  
+at `src/main/resources/solr/nojpa/conf/` you'll need to edit your `solrconfig.xml`.  
+Make sure your version matches the one you downloaded from [Solr download page](http://lucene.apache.org/solr/downloads.html)  
+```xml
+  <luceneMatchVersion>4.9</luceneMatchVersion>
+```
+Change the lib dir paths to match the place you have saved solr to.  
+```xml
+  <lib dir="../../../contrib/extraction/lib" regex=".*\.jar" />
+  <lib dir="../../../dist/" regex="solr-cell-\d.*\.jar" />
+
+  <lib dir="../../../contrib/clustering/lib/" regex=".*\.jar" />
+  <lib dir="../../../dist/" regex="solr-clustering-\d.*\.jar" />
+
+  <lib dir="../../../contrib/langid/lib/" regex=".*\.jar" />
+  <lib dir="../../../dist/" regex="solr-langid-\d.*\.jar" />
+
+  <lib dir="../../../contrib/velocity/lib" regex=".*\.jar" />
+  <lib dir="../../../dist/" regex="solr-velocity-\d.*\.jar" />
+```
+
+Also choose where you will store the solr index  
+```xml
+<dataDir>/raid0/reqxl_index</dataDir>
+```
+Next create a `NoJPA.properties` file inside your resources folder, here you'll link your ModelObjects to a solr core. It's also comfortable to provide options for database and test data creation during startup or set the option to alter the database that is perhaps already running in production.
+
+```
+createDatabase = true
+alterDatabase = false
+createTestdata = true
+
+# solr server settings
+userSolr.coreName                   = nojpa
+```
+
+Afterwards create a `SolrConfig.class` in your config folder (lets say at `backend/src/main/java/test/config/`)  
+Here you'll have provide each of your ModelObjects a solr core. So if we had just one User ModelObject it would look something like this.
+
+```java
+@PropertySource("classpath:/NoJpa.properties")
+@Configuration
+public class SolrConfig {
+
+    @Bean
+    public SolrService userSolrService(@Value("${userSolr.coreName}") String coreName,
+                                       @Value("${createDatabase}") boolean cleanOnStartup) {
+        return getSolrService(User.class, coreName, cleanOnStartup);
+    }
+
+    private SolrService getSolrService(Class<? extends ModelObjectInterface> clazz, String coreName, boolean cleanOnStartup) {
+        SolrServiceImpl solrService = new SolrServiceImpl();
+        solrService.setCoreName(coreName);
+        solrService.setCleanOnStartup(cleanOnStartup);
+        ModelObjectSearchService.addSolrServer(clazz, solrService.getServer());
+        return solrService;
+
+    }
+}
+```
+Finally all that left is to create a `InitDatabaseServiceImpl.class` where your database will be created for you  
+The creation of the databases is done with just one line of code:  
+`DatabaseCreator.createDatabase("dk.lessismore.test.model");`
+```java
+@PropertySource("classpath:/NoJpa.properties")
+@Service
+public class InitDatabaseServiceImpl {
+    private static final Logger log = LoggerFactory.getLogger(InitDatabaseServiceImpl.class);
+
+    @Autowired
+    private Environment environment;
+
+    @Autowired
+    private SynonymService synonymService;
+
+    @Value("${createDatabase}")
+    private boolean createDatabase;
+
+    @Value("${alterDatabase}")
+    private boolean alterDatabase;
+
+    @Value("${createTestData}")
+    private boolean createTestData;
+
+    @PostConstruct
+    public void preInit() {
+        try {
+            ConnectionPoolFactory.configure(NoJpaDatabaseProperties.from(environment));
+        } catch (Exception e) {
+        }
+    }
+
+    public void init() throws Exception {
+        try {
+            if (createDatabase) {
+                createDatabase();
+            }
+            if (alterDatabase) {
+                alterDatabase();
+            }
+            if (createTestData) {
+                createTestData();
+            }
+        } catch (Exception e) {
+            log.error("InitDatabaseServiceImpl init(): e.getMessage() = " + e.getMessage(), e);
+        }
+    }
+
+    public void createDatabase() {
+        log.debug("------------------- Will add database");
+        DatabaseCreator.createDatabase("dk.lessismore.proxytranslate.model");
+        DatabaseCreator.createDatabase("dk.lessismore.nojpa.webservicelog");
+    }
+
+    public void alterDatabase() throws Exception {
+        log.debug("------------------- Will alter database");
+        DatabaseCreator.alterDatabase("dk.lessismore.proxytranslate.model");
+    }
+
+    private void createTestData() throws FileNotFoundException {
+        //Create test data here
+        }
+    }
+```
+
+
+
+
 
 ## Getting Started
  
