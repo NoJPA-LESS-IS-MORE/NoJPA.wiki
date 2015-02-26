@@ -137,9 +137,41 @@ public class SolrConfig {
     }
 }
 ```
-Finally all that left is to create a `InitDatabaseServiceImpl.class` where your database will be created for you  
-The creation of the databases is done with just one line of code:  
-`DatabaseCreator.createDatabase("dk.lessismore.test.model");`
+Finally all that left is to create a place where your database will be created. Look in the `Getting Started` section `How to create a database` for an example of this.  
+
+## Getting Started
+ 
+//TODO
+
+######  - How to create a ModelObject
+
+To create a ModelObject, you simply create an interface which extends `ModelObjectInterface`.   Afterwards you create getters and setters for all the fields you want. Make sure to follow standard Java naming convention. Every time a ModelObject gets created it will get two fields automatically: `objectID`(String) and `creationDate`(Calendar).  
+The example below will result in the creation of a ModelObject with the the fields: `name`, `lastName`, `address`, `objectID`, `creationDate`.  
+``` Java
+public interface User extends ModelObjectInterface {
+
+    @SearchField
+    String getName();
+    void setName(String name);
+
+    @SearchField
+    User getLastName();
+    void setLastName(String lastName);
+
+    @SearchField
+    User getAddress();
+    void setAddress(String address);
+
+}
+```
+**Allowed types** inside a ModelObject are `String`, `Enum`, `long`, `double`, `float`, `int` and their respective arrays`[]`.
+
+######  - How to create the database
+
+The creation of the databases is pretty much done with just one line of code:  
+`DatabaseCreator.createDatabase("dk.lessismore.test.model");`  
+Usually we do it inside a `InitDatabaseServiceImpl.class`, here's an example:  
+
 ```java
 @PropertySource("classpath:/NoJpa.properties")
 @Service
@@ -201,40 +233,11 @@ public class InitDatabaseServiceImpl {
         }
     }
 ```
-
-
-
-
-
-## Getting Started
- 
-//TODO
-
-######  - How to create a ModelObject
-
-To create a ModelObject, you simply create an interface which extends `ModelObjectInterface`.   Afterwards you create getters and setters for all the fields you want. Make sure to follow standard Java naming convention. Every time a ModelObject gets created it will get two fields automatically: `objectID`(String) and `creationDate`(Calendar).  
-The example below will result in the creation of a ModelObject with the the fields: `name`, `lastName`, `address`, `objectID`, `creationDate`.  
-``` Java
-public interface User extends ModelObjectInterface {
-
-    @SearchField
-    String getName();
-    void setName(String name);
-
-    @SearchField
-    User getLastName();
-    void setLastName(String lastName);
-
-    @SearchField
-    User getAddress();
-    void setAddress(String address);
-
-}
-```
-**Allowed types** inside a ModelObject are `String`, `Enum`, `long`, `double`, `float`, `int` and their respective arrays`[]`.
-
-######  - How to create the database
 ######  - How to alter the database, when running in production
+
+As seen above you can alter the database also with just one line of code:  
+`DatabaseCreator.alterDatabase("dk.lessismore.proxytranslate.model");`  
+
 ######  - How to save a ModelObject to a SQL and NoSQL database
 
 Saving (and Updating) in NoJPA is pretty straightforward. Simply use a static method call.  
