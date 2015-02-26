@@ -259,6 +259,46 @@ Afterwards you write the query. The simplest query to find a user by name would 
 `MQL.select(mUser).where(mUser.getName(), MQL.Comp.EQUAL, "Bob")`  
 This query is pretty self-explanatory. You `.select` from the `user` table, and use the `.where` to write your constraint, to get only user with the name Bob. And finally with `.getList()` you specify that you want to receive a list of users.  
 
+**MQL Comp**
+
+When writing SQL queries you can use the following to compare values.  
+-EQUAL
+-NOT_EQUAL
+-LESS
+-GREATER
+-EQUAL_OR_LESS
+-EQUAL_OR_GREATER
+-LIKE
+-NOT_LIKE
+
+**.where**
+
+This works like an AND.  
+The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
+the mock value argument is your modelObjects field, MQL Comp is a compare instruction, and value is whatever you're filtering by.
+
+**.whereIn**  
+**.whereIsNull**  
+`.whereIsNull(mock value)`
+Returns all objects with null values inside the field passed as the argument
+.whereIsNull
+**.whereIsNotNull**  
+`.whereIsNotNull(mock value)`
+Returns all objects with not null values inside the field passed as the argument
+**.limit**  
+Pass an `int` as an argument to limit the number of objects returned.
+`.limit(int n)`
+Returns the first n objects
+Or pass the start and end numbers as `int` arguments to return a custom range of objects
+`.limit(int n, int j)`
+Returns the objects from n to j.
+**.orderBy**  
+If you want to sort by a certain field pass the field as the first argument, and order direction as the second.
+Order directions are: `MQL.ORDER.ASC`, `MQL.ORDER.DESC`
+`.orderBy(mock value, Order direction)`
+
+**.having**  
+
 **Query finishers**
 You **must** finish your query chain with one of these methods:  
 -`.getList()` Returns a list of your ModelObjects.  
