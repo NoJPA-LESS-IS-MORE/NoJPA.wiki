@@ -1,3 +1,5 @@
+[General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)
+[Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)
 ## General project structure  
 
 The project is always split into two parts: `backend` and `frontend`  
@@ -251,7 +253,7 @@ So you could use a method like this to save changes to your model objects:
     }
 ```
 
-######  - How search in a SQL - database
+######  - How to search in a SQL - database
 
 First of all you need to "mock" the ModelObject class of the table you want to search in:  
 `User mUser = MQL.mock(User.class);`  
@@ -262,14 +264,14 @@ This query is pretty self-explanatory. You `.select` from the `user` table, and 
 **MQL Comp**
 
 When writing SQL queries you can use the following to compare values.  
--EQUAL
--NOT_EQUAL
--LESS
--GREATER
--EQUAL_OR_LESS
--EQUAL_OR_GREATER
--LIKE
--NOT_LIKE
+- EQUAL  
+- NOT_EQUAL  
+- LESS  
+- GREATER   
+- EQUAL_OR_LESS  
+- EQUAL_OR_GREATER  
+- LIKE  
+- NOT_LIKE  
 
 **.where**
 
@@ -278,39 +280,52 @@ The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
 the mock value argument is your modelObjects field, MQL Comp is a compare instruction, and value is whatever you're filtering by.
 
 **.whereIn**  
+
+This allows you to specify multiple values in a WHERE clause.
+.whereIn(address.getCity(), "Vilnius", "Copenhagen")
+
 **.whereIsNull**  
-`.whereIsNull(mock value)`
-Returns all objects with null values inside the field passed as the argument
-.whereIsNull
-**.whereIsNotNull**  
-`.whereIsNotNull(mock value)`
-Returns all objects with not null values inside the field passed as the argument
-**.limit**  
-Pass an `int` as an argument to limit the number of objects returned.
-`.limit(int n)`
-Returns the first n objects
-Or pass the start and end numbers as `int` arguments to return a custom range of objects
-`.limit(int n, int j)`
-Returns the objects from n to j.
-**.orderBy**  
-If you want to sort by a certain field pass the field as the first argument, and order direction as the second.
-Order directions are: `MQL.ORDER.ASC`, `MQL.ORDER.DESC`
+
+`.whereIsNull(mock value)`  
+Returns all objects with null values inside the field passed as the argument  
+
+**.whereIsNotNull**   
+
+`.whereIsNotNull(mock value)`  
+Returns all objects with not null values inside the field passed as the argument  
+
+**.limit**   
+
+Pass an `int` as an argument to limit the number of objects returned.  
+`.limit(int n)`  
+Returns the first n objects  
+Or pass the start and end numbers as `int` arguments to return a custom range of objects  
+`.limit(int n, int j)`  
+Returns the objects from n to j.  
+
+**.orderBy**   
 `.orderBy(mock value, Order direction)`
+If you want to sort by a certain field pass the field as the first argument, and order direction as the second.  
+Order directions are: 
+- `MQL.ORDER.ASC`
+- `MQL.ORDER.DESC`  
 
 **.having**  
+
+Works just like SQL HAVING, needs an aggregate function
 
 **Query finishers**
 You **must** finish your query chain with one of these methods:  
 -`.getList()` Returns a list of your ModelObjects.  
 -`.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
 -`.getArray()` Returns an array of your ModelObjects.  
--`.getSum(long mock)`  
--`.getCount()`  
--`.getMax()`  
+-`.getSum(mock value)` an aggregate function that returns the SUM of the specified field
+-`.getCount(mock value)` an aggregate function that returns the COUNT of the specified field
+-`.getMax(mock value)`  an aggregate function that returns the MAX value of the specified field
 -`.getLimitResultSet()`  
 -`.getSelectSQLStatement()`  
 
-######  - How search in a NoSQL - database
+######  - How to search in a NoSQL - database
 
 ## NoJPA Annotations 
 
