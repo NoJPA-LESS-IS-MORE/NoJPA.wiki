@@ -1,6 +1,19 @@
-## General project structure
+## General project structure  
 
-## Maven dependencies
+The project is always split into two parts: `backend` and `frontend`  
+ 
+Inside the backend you can find such packages as:
+- `controller` All the web controllers go here.
+- `model` All the ModelObjects go here.
+- `spring` Almost always we use spring for our projects, all the spring related configuration goes here.
+- `services` All the services that interact with our database go here.  
+
+Inside the frontend we have:
+- `webapp` where you will find `views`, `css`, `js`, `images`, `lib`. 
+- `resources` here we usually place .properties files and it's also the place we keep our solr core's config.
+
+## Maven dependencies  
+
 In order to use NoJPA simply add these dependencies to your `pom.xml` file:
 ```xml
         <!-- nojpa -->
