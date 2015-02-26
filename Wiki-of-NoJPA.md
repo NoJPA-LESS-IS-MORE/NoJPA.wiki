@@ -312,7 +312,8 @@ Order directions are:
 
 **.having**  
 
-Works just like SQL HAVING, needs an aggregate function
+Works just like SQL HAVING, needs an aggregate function  
+`MQL.select(mUser).whereIn(mUser.getCity(), "Vilnius", "Copenhagen").having("10").getCount();`
 
 **Query finishers**
 You **must** finish your query chain with one of these methods:  
