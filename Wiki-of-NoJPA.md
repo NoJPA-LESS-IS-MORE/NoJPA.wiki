@@ -281,8 +281,8 @@ the mock value argument is your modelObjects field, MQL Comp is a compare instru
 
 **.whereIn**  
 
-This allows you to specify multiple values in a WHERE clause.
-.whereIn(address.getCity(), "Vilnius", "Copenhagen")
+This allows you to specify multiple values in a WHERE clause.  
+`.whereIn(address.getCity(), "Vilnius", "Copenhagen")`
 
 **.whereIsNull**  
 
