@@ -382,10 +382,11 @@ public interface User extends ModelObjectInterface {
     void setDescription(String description);
 }
 ```
-- @DbStrip
+- @DbStrip  
+
 stripItHard = false + stripItSoft = false : then no strip at all  
-stripItHard = false + stripItSoft = true : only replace ' and " to -> `  
-stripItHard = true || no DbStrip over the set method : replaceAll('|\"", "`").replaceAll("/|&|'|<|>|;|\\\\", "")) + first char to upper case   
+stripItHard = false + stripItSoft = true : only replace ' and " to -> \`  
+stripItHard = true || no DbStrip over the set method : replaceAll('|\"", "\`").replaceAll("/|&|'|<|>|;|\\\\", "")) + first char to upper case   
 
 Example:
 ```java
