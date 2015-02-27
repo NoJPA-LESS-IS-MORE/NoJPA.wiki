@@ -356,13 +356,13 @@ NQL.search(address).search(funConstraints).getList();
 ```
 ######  - How to search in a NoSQL - database
 
-######  - How to search in a NoSQL - database
+######  - How to search in an Array
 
-If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` for SQL and `[NQL.ANY]` for NoSQL.
+If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` after your mock value getter for SQL and `[NQL.ANY]` for NoSQL.
 
 Examples:
-``
-``
+`MQL.select(mTag).where(mTag.getSynonyms()[MQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));`
+`NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));`
 
 ## NoJPA Annotations 
 
