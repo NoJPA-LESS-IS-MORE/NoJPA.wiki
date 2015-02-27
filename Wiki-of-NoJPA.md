@@ -275,7 +275,6 @@ When writing SQL queries you can use the following to compare values.
 
 **.where**
 
-This works like an AND.  
 The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
 the mock value argument is your modelObjects field, MQL Comp is a compare instruction, and value is whatever you're filtering by.
 
@@ -317,16 +316,53 @@ Works just like SQL HAVING, needs an aggregate function
 
 **Query finishers**
 You **must** finish your query chain with one of these methods:  
--`.getList()` Returns a list of your ModelObjects.  
--`.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
--`.getArray()` Returns an array of your ModelObjects.  
--`.getSum(mock value)` an aggregate function that returns the SUM of the specified field
--`.getCount(mock value)` an aggregate function that returns the COUNT of the specified field
--`.getMax(mock value)`  an aggregate function that returns the MAX value of the specified field
--`.getLimitResultSet()`  
--`.getSelectSQLStatement()`  
+- `.getList()` Returns a list of your ModelObjects.  
+- `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
+- `.getArray()` Returns an array of your ModelObjects.  
+- `.getSum(mock value)` an aggregate function that returns the SUM of the specified field  
+- `.getCount(mock value)` an aggregate function that returns the COUNT of the specified field  
+- `.getMax(mock value)`  an aggregate function that returns the MAX value of the specified field  
+- `.getLimitResultSet()`  
+- `.getSelectSQLStatement()`  
+
+**AND, OR Constraints**
+
+In NoJPA `AND = MQL.all/NQL.all`, `OR = MQL.any/NQL.any`  
+You create a constraint in a similar fashion as writing where clauses.    
+`MQL.has(mock value, MQL.Comp, value)`  
+
+SQL Examples:
+```java
+MQL.Constraint constraint = MQL.has(address.getCity(), MQL.Comp.EQUAL, "Vilnius"); // WHERE = Vilnius
+MQL.Constraint constraint = MQL.any(MQL.has(address.getCity(), MQL.Comp.EQUAL, "Copenhagen"), MQL.has(address.getCity(), MQL.Comp.EQUAL, "Paris"));` // (Copenhagen || Paris)
+List<MQL.Constraint> constraints = new ArrayList<>();
+constraints.add(MQL.has(address.getPerson(), MQL.Comp.EQUAL, "A")));
+constraints.add(MQL.has(address.getAge(), MQL.Comp.EQUAL, "23")));
+constraints.add(MQL.has(constraint));
+MQL.Constraint funConstraints = MQL.all(constraints); // (A && 23 && ((Paris || Copenhagen)))
+MQL.select(address).where(funConstraints).getList();
+```
+
+NoSQL Examples:
+```java
+NQL.Constraint constraint = NQL.has(address.getCity(), NQL.Comp.EQUAL, "Vilnius"); // WHERE = Vilnius
+NQL.Constraint constraint = NQL.any(NQL.has(address.getCity(), MQL.Comp.EQUAL, "Copenhagen"), NQL.has(address.getCity(), NQL.Comp.EQUAL, "Paris"));` // (Copenhagen || Paris)
+List<NQL.Constraint> constraints = new ArrayList<>();
+constraints.add(NQL.has(address.getPerson(), NQL.Comp.EQUAL, "A")));
+constraints.add(NQL.has(address.getAge(), NQL.Comp.EQUAL, "23")));
+constraints.add(NQL.has(constraint));
+NQL.Constraint funConstraints = NQL.all(constraints); // (A && 23 && ((Paris || Copenhagen)))
+NQL.search(address).search(funConstraints).getList();
+```
+######  - How to search in a NoSQL - database
 
 ######  - How to search in a NoSQL - database
+
+If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` for SQL and `[NQL.ANY]` for NoSQL.
+
+Examples:
+``
+``
 
 ## NoJPA Annotations 
 
