@@ -361,9 +361,10 @@ NQL.search(address).search(funConstraints).getList();
 If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` after your mock value getter for SQL and `[NQL.ANY]` for NoSQL.
 
 Examples:
-`MQL.select(mTag).where(mTag.getSynonyms()[MQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));`
-`NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));`
-
+```java
+MQL.select(mTag).where(mTag.getSynonyms()[MQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));
+NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));
+```
 ## NoJPA Annotations 
 
 //TODO
@@ -382,9 +383,35 @@ public interface User extends ModelObjectInterface {
 }
 ```
 - @DbStrip
+stripItHard = false + stripItSoft = false : then no strip at all  
+stripItHard = false + stripItSoft = true : only replace ' and " to -> `  
+stripItHard = true || no DbStrip over the set method : replaceAll('|\"", "`").replaceAll("/|&|'|<|>|;|\\\\", "")) + first char to upper case   
+
+Example:
+```java
+public interface AppSettings extends `ModelObjectInterface {
+
+    String getAppId();
+    @DbStrip(stripItSoft = true, stripItHard = false)
+    void setAppId(String appId);
+
+    String getAppSecret();
+    @DbStrip(stripItSoft = true, stripItHard = false)
+    void setAppSecret(String appSecret);
+
+}
+```
+
+- @SearchField
+
+- @IndexField
+
 - @UrlLocator
+
 - @UrlPrinter 
+
 - @Pre/PostLifenessListeners
+
 - @Pre/PostMethodListeners
 
 ## Project Samples
