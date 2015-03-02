@@ -168,6 +168,29 @@ public interface User extends ModelObjectInterface {
 ```
 **Allowed types** inside a ModelObject are `String`, `Enum`, `long`, `double`, `float`, `int` and their respective arrays`[]`.
 
+Finally you can have a service class method for creating your model objects. 
+
+Example:
+```java
+@Service
+public class AddressServiceImpl implements AddressService {
+
+    @Override
+    public Address create(String country, String city, String streetAndHouse, String zipCode) {
+
+        Address address = ModelObjectService.create(Address.class);
+        address.setCountry(country);
+        address.setCity(city);
+        address.setStreetAndHouse(streetAndHouse);
+        address.setZipCode(zipCode);
+
+        ModelObjectService.save(address);
+        ModelObjectSearchService.put(address);
+
+        return address;
+    }
+```
+
 ######  - How to create the database
 
 The creation of the databases is pretty much done with just one line of code:  
@@ -319,9 +342,9 @@ You **must** finish your query chain with one of these methods:
 - `.getList()` Returns a list of your ModelObjects.  
 - `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
 - `.getArray()` Returns an array of your ModelObjects.  
-- `.getSum(mock value)` an aggregate function that returns the SUM of the specified field  
-- `.getCount(mock value)` an aggregate function that returns the COUNT of the specified field  
-- `.getMax(mock value)`  an aggregate function that returns the MAX value of the specified field  
+- `.getSum(mock value)` an aggregate function that returns the SUM of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
+- `.getCount(mock value)` an aggregate function that returns the COUNT of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
+- `.getMax(mock value)`  an aggregate function that returns the MAX value of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
 - `.getLimitResultSet()`  
 - `.getSelectSQLStatement()`  
 
@@ -398,15 +421,19 @@ You **must** finish your query chain with one of these methods:
 - `.getList()` Returns a list of your ModelObjects.  
 - `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
 - `.getArray()` Returns an array of your ModelObjects.  
-- `.getSum(mock value)` an aggregate function that returns the SUM of the specified field  
-- `.getCount(mock value)` an aggregate function that returns the COUNT of the specified field  
-- `.getMax(mock value)`  an aggregate function that returns the MAX value of the specified field  
+- `.getStats(mock value).getCount()` returns the COUNT of all found objects in `long`.  
+ - `.getStats(mock value).getSum()` returns the SUM of all found objects specified field in `double`.  
+- `.getStats(mock value).getMax()` returns the MAX of all found objects specified field in `double`.  
+- `.getStats(mock value).getMin()` returns the MIN of all found objects specified field in `double`.  
+- `.getStats(mock value).getMean()` returns the mean of all found objects in specified field `double`.  
+- `.getStats(mock value).getStddev()` returns the standard deviation of all found objects specified field in `double`.  
+- `.getCount(mock value)` returns the COUNT of all found objectsin `long`.  
 - `.getLimitResultSet()`  
 - `.getSelectSQLStatement()`  
 
 **AND, OR Constraints**
 
-In NoJPA `AND = NQL.all`, `OR = MNQL.any`  
+In NoJPA AND = `NQL.all`, OR = `NQL.any`  
 You create a constraint in a similar fashion as writing where clauses.    
 `NQL.has(mock value, NQL.Comp, value)`  
 
@@ -423,6 +450,24 @@ NQL.search(address).search(funConstraints).getList();
 ```
 **.addFunction()**
 
+Sometimes you may want to incluence Solr's relevancy scoring to bump up some results higher than others.
+This is done by adding boosting. Simply create a `NQL.Boost` object and pass an `int` to the constructor, this integer will be the boost factor. The higher the number, the higher relevancy score will be granted to objects fulfilling search criteria.
+
+```java
+        NQL.SolrFunction titleBoost = new NQL.Boost(12);
+        NQL.SolrFunction descriptionBoost = new NQL.Boost(5);
+```
+
+Afterwards simply add `.addFunction(boost object)` right after your relevent `.search()`.
+
+```java 
+return NQL.search(mArticle).
+                search(NQL.any(titleConstraints)).addFunction(titleBoost).
+                search(NQL.any(descriptionConstraints)).addFunction(descriptionBoost).
+                limit(numberOfArticles).
+                getList();
+```
+
 ######  - How to search in an Array
 
 If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` after your mock value getter for SQL and `[NQL.ANY]` for NoSQL.
@@ -433,8 +478,6 @@ MQL.select(mTag).where(mTag.getSynonyms()[MQL.ANY].getName(), NQL.Comp.EQUAL, "t
 NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));
 ```
 ## NoJPA Annotations 
-
-//TODO
 
 - @Column   
 This annotation will change the default length of a column. (**Default = 32 chars**)  
@@ -478,9 +521,93 @@ public interface AppSettings extends `ModelObjectInterface {
 
 - @UrlPrinter 
 
-- @Pre/PostLifenessListeners
+- @Pre/PostLifeCycleListeners
+
+```java
+@Locator(locator = Article.Locator.class)
+@Printer(printer = Article.Printer.class)
+@ModelObjectLifeCycleListener(lifeCycleListener = Article.ArticleUrlSetter.class)
+public interface Article extends ModelObjectInterface {
+
+    @SearchField
+    String getTitle();
+    void setTitle(String title);
+
+    public static class Locator implements ObjectLocator<Article> {
+        @Override
+        public Article get(String url) {
+            Article mArticle = MQL.mock(Article.class);
+            Article article = MQL.select(mArticle).where(mArticle.getUrlTitle(), MQL.Comp.EQUAL, url).getFirst();
+            if (article == null) {
+                article = MQL.selectByID(Article.class, url);
+            }
+            return article;
+        }
+    }
+
+    public static class Printer implements ObjectPrinter<Article> {
+        @Override
+        public String put(Article article) {
+            return article.getUrlTitle();
+        }
+    }
+
+    public static class ArticleUrlSetter implements ModelObjectLifeCycleListener.LifeCycleListener {
+
+        protected Log log = LogFactory.getLog(getClass());
+
+        @Override
+        public void onNew(Object mother) { }
+
+        @Override
+        public void onDelete(Object mother) { }
+
+        @Override
+        public void preUpdate(Object mother) {
+            // TODO synchronize
+            try {
+                Article article = (Article)mother;
+                if (article.getUrlTitle() == null) {
+                    String originalUrlPart = getUrlPart(article.getTitle());
+
+                    String urlPart = originalUrlPart;
+                    int uniqueCount = 1;
+                    Article mArticle = MQL.mock(Article.class);
+
+                    while (MQL.select(mArticle).where(mArticle.getObjectID(), MQL.Comp.NOT_EQUAL, article.getObjectID()).where(mArticle.getUrlTitle(), MQL.Comp.EQUAL, urlPart).getCount() > 0) {
+                        urlPart = originalUrlPart + "-" + uniqueCount;
+                        uniqueCount++;
+                    }
+                    article.setUrlTitle(urlPart);
+                    //log.debug("setting url [" + urlPart + "] to Article: " + article);
+                }
+            } catch (Exception e) {
+                log.error("cannot set url title for article: " + mother);
+            }
+        }
+
+        @Override
+        public void postUpdate(Object mother) { }
+
+        public static String getUrlPart(String name) {
+            if (name == null) {
+                return "";
+            }
+            name = name.toLowerCase();
+            return Normalizer.normalize(name, Normalizer.Form.NFD)
+                    .replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
+                    .toLowerCase()
+                    .replaceAll("[^a-z0-9\\- ]", "").trim()
+                    .replace(' ', '-')
+                    .replaceAll("\\-+", "-");
+        }
+    }
+}
+```
 
 - @Pre/PostMethodListeners
+
+These are user defined methods that are attached to entity lifecycle events and are invoked automatically by JPA when these events occur. 
 
 ## Project Samples
 
@@ -489,6 +616,7 @@ public interface AppSettings extends `ModelObjectInterface {
 ##### Simple Address-book
 
 //TODO
+
 ##### Complex Address-book
 
 //TODO
