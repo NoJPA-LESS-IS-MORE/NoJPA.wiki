@@ -1,4 +1,7 @@
-This wiki is the main source of documentation for developers working with the NoJPA framework.
+![](http://less-is-more.dk/v3_img/logo.png)  
+**NoJPA** is an open-source framework built by LESS IS MORE, designed for developers by developers. NoJPA makes all the difficult technical stuff - nice and easy. This means that the developer can focus on implementing business logic and not get stuck in the technical things. NoJPA - is inspired by functionality in the JPA framework from SUN/Oracle. LESS IS MORE have removed all the “nonsense”, made it intelligent and enabled it for NoSQL databases. NoJPA is transparent no matter if it is running against traditional SQL databases or NoSQL databases NoJPA - is a “type strong” framework, which means - if it compiles, it runs.
+
+NoJPA is open source under Apache License 2.0
 
 1. [General project structure](#general-project-structure)  
 2. [Maven dependencies](#maven-dependencies)
@@ -414,7 +417,7 @@ Example: `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
 
 ##### AND, OR Constraints
 
-In NoJPA `AND = MQL.all/NQL.all`, `OR = MQL.any/NQL.any`  
+In NoJPA `AND = MQL.all`, `OR = MQL.any`  
 You create a constraint in a similar fashion as writing where clauses.    
 `MQL.has(mock value, MQL.Comp, value)`  
 
@@ -482,16 +485,26 @@ Order directions are:
 
 ##### Query finishers
 You **must** finish your query chain with one of these methods:  
-##### `.getList()` Returns a list of your ModelObjects.  
-##### `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
-##### `.getArray()` Returns an array of your ModelObjects.  
-##### `.getStats(mock value).getCount()` The method returns the count of all the selected objects in  `long`.  
-##### `.getStats(mock value).getSum()` The method returns the sum value of the selected field in `double`.  
-##### `.getStats(mock value).getMax()` The method returns the largest value of the selected field in `double`.  
-##### `.getStats(mock value).getMin()` The method returns the smallest value of the selected field in `double`.  
-##### `.getStats(mock value).getMean()` The method returns the mean value of the selected field in `double`.  
-##### `.getStats(mock value).getStddev()` The method returns the standard deviatian value of the selected field in  `double`.  
-##### `.getCount(mock value)` The method returns the count of all the selected objects in  `long`.   
+##### `.getList()` 
+Returns a list of your ModelObjects.  
+##### `.getFirst()` 
+Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
+##### `.getArray()` 
+Returns an array of your ModelObjects.  
+##### `.getStats(mock value).getCount()` 
+The method returns the count of all the selected objects in  `long`.  
+##### `.getStats(mock value).getSum()` 
+The method returns the sum value of the selected field in `double`.  
+##### `.getStats(mock value).getMax()` 
+The method returns the largest value of the selected field in `double`.  
+##### `.getStats(mock value).getMin()` 
+The method returns the smallest value of the selected field in `double`.  
+##### `.getStats(mock value).getMean()` 
+The method returns the mean value of the selected field in `double`.  
+##### `.getStats(mock value).getStddev()` 
+The method returns the standard deviatian value of the selected field in  `double`.  
+##### `.getCount(mock value)` 
+The method returns the count of all the selected objects in  `long`.   
 
 ##### AND, OR Constraints
 
