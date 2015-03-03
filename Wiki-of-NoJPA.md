@@ -1,23 +1,60 @@
-[General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)  
-[Maven dependencies]()
-[Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)  
-[Getting Started]()  
-[How to create a ModelObject]()  
-[How to create the database]()  
-[How to alter the database, when running in production]()  
-[How to save a ModelObject to a SQL and NoSQL database]()  
-[How to search in a SQL - database]()  
-[MQL Comp]()  
-[.where]()  
-[.whereIn]()  
-[.whereIsNull]()  
-[]()  
-[]()  
-[]()  
-[]()  
-[]()  
-[]()  
-[]()  
+1. [General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)  
+2. [Maven dependencies]()
+3. [Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)  
+4.  [Getting Started]()  
+  * [How to create a ModelObject]()  
+  * [How to create the database]()  
+  * [How to alter the database, when running in production]()  
+  * [How to save a ModelObject to a SQL and NoSQL database]()  
+  * [How to search in a SQL - database]()  
+    * [MQL Comp]()  
+    * [.where]()  
+    * [.whereIn]()  
+    * [.whereIsNull]()  
+    * [.whereIsNotNull]()  
+    * [.limit]()  
+    * [.orderBy]()  
+    * [.having]()  
+    * [.getList()]()  
+    * [getFirst()]()  
+    * [.getArray()]()  
+    * [.getSum(mock value)]()  
+    * [.getCount(mock value)]()  
+    * [.getMax(mock value)]()  
+    * [.getLimitResultSet()]()  
+    * [.getSelectSQLStatement()]()  
+    * [AND, OR Constraints]()  
+  * [How to search in a NoSQL - database]()  
+    * [NQL Comp]()  
+    * [.search]()  
+    * [.searchIsNull]()  
+    * [.searchIsNotNull]()  
+    * [.limit]()  
+    * [.orderBy]()  
+    * [.getList()]()  
+    * [getFirst()]()  
+    * [.getArray()]()  
+    * [.getStats(mock value)]()  
+    * [.getCount(mock value)]()  
+    * [AND, OR Constraints]()  
+    * [.addFunction()]()  
+  * [- How to search in an Array]()  
+5. [NoJPA Annotations]()  
+    * [@Column]()  
+    * [@DbStrip]()  
+    * [@SearchField]()  
+    * [@IndexField]()  
+    * [@Locator]()  
+    * [@Printer]()  
+    * [@LifeCycleListeners]()  
+    * [@MethodListeners]()  
+6. [Project Samples]()  
+    * [Simple Address-book]()  
+    * [Complex Address-book]()  
+7. [TOP 5 Coolest features]()  
+8. [NoJPAMapper]()  
+9. [The future and history of NoJPA]()  
+
 ## General project structure  
 
 The project is always split into two parts: `backend` and `frontend`  
@@ -163,7 +200,7 @@ Finally all that left is to create a place where your database will be created. 
  
 //TODO
 
-######  - How to create a ModelObject
+  - How to create a ModelObject
 
 To create a ModelObject, you simply create an interface which extends `ModelObjectInterface`.   Afterwards you create getters and setters for all the fields you want. Make sure to follow standard Java naming convention. Every time a ModelObject gets created it will get two fields automatically: `objectID`(String) and `creationDate`(Calendar).  
 The example below will result in the creation of a ModelObject with the the fields: `name`, `lastName`, `address`, `objectID`, `creationDate`.  
@@ -209,7 +246,7 @@ public class AddressServiceImpl implements AddressService {
     }
 ```
 
-######  - How to create the database
+  - How to create the database
 
 The creation of the databases is pretty much done with just one line of code:  
 `DatabaseCreator.createDatabase("dk.lessismore.test.model");`  
@@ -276,12 +313,12 @@ public class InitDatabaseServiceImpl {
         }
     }
 ```
-######  - How to alter the database, when running in production
+  - How to alter the database, when running in production
 
 As seen above you can alter the database also with just one line of code:  
 `DatabaseCreator.alterDatabase("dk.lessismore.proxytranslate.model");`  
 
-######  - How to save a ModelObject to a SQL and NoSQL database
+  - How to save a ModelObject to a SQL and NoSQL database
 
 Saving (and Updating) in NoJPA is pretty straightforward. Simply use a static method call.  
 - To save in a SQL database: `ModelObjectService.save(modelObject);`  
@@ -294,7 +331,7 @@ So you could use a method like this to save changes to your model objects:
     }
 ```
 
-######  - How to search in a SQL - database
+  - How to search in a SQL - database
 
 First of all, you need to "mock" the ModelObject class of the table you want to search in:  
 `User mUser = MQL.mock(User.class);`  
@@ -383,7 +420,7 @@ constraints.add(MQL.has(constraint));
 MQL.Constraint funConstraints = MQL.all(constraints); // (A && 23 && ((Paris || Copenhagen)))
 MQL.select(address).where(funConstraints).getList();
 ```
-######  - How to search in a NoSQL - database
+  - How to search in a NoSQL - database
 
 First of all, you need to "mock" the ModelObject class of the table you want to search in:  
 `User mUser = NQL.mock(User.class);`  
@@ -486,7 +523,7 @@ return NQL.search(mArticle).
                 getList();
 ```
 
-######  - How to search in an Array
+  - How to search in an Array
 
 If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` after your mock value getter for SQL and `[NQL.ANY]` for NoSQL.
 
@@ -637,11 +674,11 @@ These are user defined methods that are attached to entity lifecycle events and 
 
 //TODO
 
-##### Simple Address-book
+ Simple Address-book
 
 //TODO
 
-##### Complex Address-book
+ Complex Address-book
 
 //TODO
 
@@ -656,7 +693,3 @@ These are user defined methods that are attached to entity lifecycle events and 
 ## The future and history of NoJPA
  - Why is it interfaces
  - 
-
-
-
-
