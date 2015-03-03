@@ -1,3 +1,5 @@
+This wiki is the main source of documentation for developers working with the NoJPA framework.
+
 1. [General project structure](#general-project-structure)  
 2. [Maven dependencies](#maven-dependencies)
 3. [Solr configuration](#solr-configuration)  
@@ -399,14 +401,16 @@ Returns the first hit, useful if you expect to have an unique entry or always wa
 #####`.getArray()` 
 Returns an array of your ModelObjects.  
 #####`.getSum(mock value)` 
-a method function that returns the SUM of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
+the method returns the SUM of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
 #####`.getCount(mock value)` 
-a method that returns the COUNT of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
+the method returns the COUNT of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
 #####`.getMax(mock value)` 
-a method that returns the MAX value of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
+the method returns the largest value of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
 ##### `.getLimResultSet()`  
+Returns a LimResultSet. The LimResultSet is a ResultSet wrapper.
 ##### `.getSelectSQLStatement()` 
-returns the SelectSQLStatement used to query the jdbc. `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
+the method returns the jdbc SelectSQLStatement used to query the database.  
+Example: `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
 
 ##### AND, OR Constraints
 
@@ -481,13 +485,13 @@ You **must** finish your query chain with one of these methods:
 ##### `.getList()` Returns a list of your ModelObjects.  
 ##### `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
 ##### `.getArray()` Returns an array of your ModelObjects.  
-##### `.getStats(mock value).getCount()` returns the COUNT of all found objects in `long`.  
-##### `.getStats(mock value).getSum()` returns the SUM of all found objects specified field in `double`.  
-##### `.getStats(mock value).getMax()` returns the MAX of all found objects specified field in `double`.  
-##### `.getStats(mock value).getMin()` returns the MIN of all found objects specified field in `double`.  
-##### `.getStats(mock value).getMean()` returns the mean of all found objects in specified field `double`.  
-##### `.getStats(mock value).getStddev()` returns the standard deviation of all found objects specified field in `double`.  
-##### `.getCount(mock value)` returns the COUNT of all found objectsin `long`.  
+##### `.getStats(mock value).getCount()` The method returns the count of all the selected objects in  `long`.  
+##### `.getStats(mock value).getSum()` The method returns the sum value of the selected field in `double`.  
+##### `.getStats(mock value).getMax()` The method returns the largest value of the selected field in `double`.  
+##### `.getStats(mock value).getMin()` The method returns the smallest value of the selected field in `double`.  
+##### `.getStats(mock value).getMean()` The method returns the mean value of the selected field in `double`.  
+##### `.getStats(mock value).getStddev()` The method returns the standard deviatian value of the selected field in  `double`.  
+##### `.getCount(mock value)` The method returns the count of all the selected objects in  `long`.   
 
 ##### AND, OR Constraints
 
