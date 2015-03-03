@@ -1,12 +1,12 @@
-1. [General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)  
-2. [Maven dependencies]()
-3. [Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)  
+1. [General project structure](#general-project-structure)  
+2. [Maven dependencies](#maven-dependencies)
+3. [Solr configuration](#solr-configuration)  
 4.  [Getting Started](#getting-started)  
-  * [How to create a ModelObject]()  
-  * [How to create the database]()  
-  * [How to alter the database, when running in production]()  
-  * [How to save a ModelObject to a SQL and NoSQL database]()  
-  * [How to search in a SQL - database]()  
+  * [How to create a ModelObject?](#how-to-create-a-modelobject)  
+  * [How to create a database?](#how-to-create-a-database)  
+  * [How to alter the database, when running in production?]()  
+  * [How to save a ModelObject to a SQL and NoSQL database?]()  
+  * [How to search in a SQL database?](#how-to-search-in-a-sql-database)  
     * [MQL Comp]()  
     * [.where]()  
     * [.whereIn]()  
@@ -24,7 +24,7 @@
     * [.getLimitResultSet()]()  
     * [.getSelectSQLStatement()]()  
     * [AND, OR Constraints]()  
-  * [How to search in a NoSQL - database]()  
+  * [How to search in a NoSQL - database?](#how-to-search-in-a-nosql-database)  
     * [NQL Comp]()  
     * [.search]()  
     * [.searchIsNull]()  
@@ -38,7 +38,7 @@
     * [.getCount(mock value)]()  
     * [AND, OR Constraints]()  
     * [.addFunction()]()  
-  * [- How to search in an Array]()  
+  * [How to search in an Array?](#how-to-search-in-an-array)  
 5. [NoJPA Annotations]()  
     * [@Column]()  
     * [@DbStrip]()  
@@ -311,12 +311,12 @@ public class InitDatabaseServiceImpl {
         }
     }
 ```
-  - How to alter the database, when running in production
+#### How to alter the database, when running in production
 
 As seen above you can alter the database also with just one line of code:  
 `DatabaseCreator.alterDatabase("dk.lessismore.proxytranslate.model");`  
 
-  - How to save a ModelObject to a SQL and NoSQL database
+#### How to save a ModelObject to a SQL and NoSQL database
 
 Saving (and Updating) in NoJPA is pretty straightforward. Simply use a static method call.  
 - To save in a SQL database: `ModelObjectService.save(modelObject);`  
