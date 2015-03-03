@@ -37,23 +37,23 @@
     * [.getStats(mock value)]()  
     * [.getCount(mock value)]()  
     * [AND, OR Constraints]()  
-    * [.addFunction()]()  
+    * [.addFunction()](#.addFunction())  
   * [How to search in an Array?](#how-to-search-in-an-array)  
-5. [NoJPA Annotations]()  
-    * [@Column]()  
-    * [@DbStrip]()  
-    * [@SearchField]()  
-    * [@IndexField]()  
-    * [@Locator]()  
-    * [@Printer]()  
-    * [@LifeCycleListeners]()  
-    * [@MethodListeners]()  
-6. [Project Samples]()  
-    * [Simple Address-book]()  
-    * [Complex Address-book]()  
-7. [TOP 5 Coolest features]()  
-8. [NoJPAMapper]()  
-9. [The future and history of NoJPA]()  
+5. [NoJPA Annotations](#nojpa-annotations)  
+    * [@Column](#@Column)  
+    * [@DbStrip](#@DbStrip)  
+    * [@SearchField](#@SearchField)  
+    * [@IndexField](#@IndexField)  
+    * [@Locator](#@Locator)  
+    * [@Printer](#@Printer)  
+    * [@LifeCycleListeners](#@LifeCycleListeners)  
+    * [@MethodListeners](#@MethodListeners)  
+6. [Project Samples](#project-samples)  
+    * [Simple Address-book](#Simple-Address-book)  
+    * [Complex Address-book](#Complex-Address-book)  
+7. [TOP 5 Coolest features](#top-5-coolest-features)  
+8. [NoJPAMapper](#nojpamapper)  
+9. [The future and history of NoJPA](#the-future-and-history-of-nojpa)  
 
 ## General project structure  
 
@@ -337,7 +337,7 @@ Afterwards you write the query. The simplest query to find a user by name would 
 `MQL.select(mUser).where(mUser.getName(), MQL.Comp.EQUAL, "Bob")`  
 This query is pretty self-explanatory. You `.select` from the `user` table, and use the `.where` to write your constraint, to get only user with the name Bob. And finally with `.getList()` you specify that you want to receive a list of users.  
 
-**MQL Comp**
+##### MQL Comp
 
 When writing SQL queries you can use the following to compare values.  
 - EQUAL  
@@ -349,27 +349,27 @@ When writing SQL queries you can use the following to compare values.
 - LIKE  
 - NOT_LIKE  
 
-**.where**
+##### .where
 
 The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
 the mock value argument is your modelObjects field, MQL Comp is a compare instruction, and value is whatever you're filtering by.
 
-**.whereIn**  
+##### .whereIn  
 
 This allows you to specify multiple values in a WHERE clause.  
 `.whereIn(address.getCity(), "Vilnius", "Copenhagen")`
 
-**.whereIsNull**  
+##### .whereIsNull  
 
 `.whereIsNull(mock value)`  
 Returns all objects with null values inside the field passed as the argument  
 
-**.whereIsNotNull**   
+##### .whereIsNotNull   
 
 `.whereIsNotNull(mock value)`  
 Returns all objects with not null values inside the field passed as the argument  
 
-**.limit**   
+##### .limit   
 
 Pass an `int` as an argument to limit the number of objects returned.  
 `.limit(int n)`  
@@ -378,19 +378,19 @@ Or pass the start and end numbers as `int` arguments to return a custom range of
 `.limit(int n, int j)`  
 Returns the objects from n to j.  
 
-**.orderBy**   
+##### .orderBy   
 `.orderBy(mock value, Order direction)`
 If you want to sort by a certain field pass the field as the first argument, and order direction as the second.  
 Order directions are: 
 - `MQL.ORDER.ASC`
 - `MQL.ORDER.DESC`  
 
-**.having**  
+##### .having  
 
 Works just like SQL HAVING, needs an aggregate function  
 `MQL.select(mUser).whereIn(mUser.getCity(), "Vilnius", "Copenhagen").having("10").getCount();`
 
-**Query finishers**
+##### Query finishers
 You **must** finish your query chain with one of these methods:  
 - `.getList()` Returns a list of your ModelObjects.  
 - `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
@@ -401,7 +401,7 @@ You **must** finish your query chain with one of these methods:
 - `.getLimitResultSet()`  
 - `.getSelectSQLStatement()`  
 
-**AND, OR Constraints**
+##### AND, OR Constraints
 
 In NoJPA `AND = MQL.all/NQL.all`, `OR = MQL.any/NQL.any`  
 You create a constraint in a similar fashion as writing where clauses.    
@@ -426,7 +426,7 @@ Afterwards you write the query. The simplest query to find a user by name would 
 `NQL.search(mUser).search(mUser.getName(), NQL.Comp.EQUAL, "Bob")`  
 This query is pretty self-explanatory. You `.select` from the `user` table, and use the `.where` to write your constraint, to get only user with the name Bob. And finally with `.getList()` you specify that you want to receive a list of users.  
 
-**NQL Comp**
+##### NQL Comp
 
 When writing NoSQL queries you can use the following to compare values.  
 - EQUAL  
@@ -438,22 +438,22 @@ When writing NoSQL queries you can use the following to compare values.
 - LIKE  
 - NOT_LIKE  
 
-**.search**
+##### .search
 
 The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
 the mock value argument is your modelObjects field, MQL Comp is a compare instruction, and value is whatever you're filtering by.
 
-**.searchIsNull**  
+##### .searchIsNull  
 
 `.searchIsNull(mock value)`  
 Returns all objects with null values inside the field passed as the argument  
 
-**.searchIsNotNull**   
+##### .searchIsNotNull   
 
 `.searchIsNotNull(mock value)`  
 Returns all objects with not null values inside the field passed as the argument  
 
-**.limit**   
+##### .limit   
 
 Pass an `int` as an argument to limit the number of objects returned.  
 `.limit(int n)`  
@@ -462,29 +462,29 @@ Or pass the start and end numbers as `int` arguments to return a custom range of
 `.limit(int n, int j)`  
 Returns the objects from n to j.  
 
-**.orderBy**   
+##### .orderBy   
 `.orderBy(mock value, Order direction)`
 If you want to sort by a certain field pass the field as the first argument, and order direction as the second.  
 Order directions are: 
 - `NQL.ORDER.ASC`
 - `NQL.ORDER.DESC`  
 
-**Query finishers**
+##### Query finishers
 You **must** finish your query chain with one of these methods:  
-- `.getList()` Returns a list of your ModelObjects.  
-- `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
-- `.getArray()` Returns an array of your ModelObjects.  
-- `.getStats(mock value).getCount()` returns the COUNT of all found objects in `long`.  
- - `.getStats(mock value).getSum()` returns the SUM of all found objects specified field in `double`.  
-- `.getStats(mock value).getMax()` returns the MAX of all found objects specified field in `double`.  
-- `.getStats(mock value).getMin()` returns the MIN of all found objects specified field in `double`.  
-- `.getStats(mock value).getMean()` returns the mean of all found objects in specified field `double`.  
-- `.getStats(mock value).getStddev()` returns the standard deviation of all found objects specified field in `double`.  
-- `.getCount(mock value)` returns the COUNT of all found objectsin `long`.  
-- `.getLimResultSet()`  
-- `.getSelectSQLStatement()` returns the SelectSQLStatement used to query the jdbc. `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
+##### `.getList()` Returns a list of your ModelObjects.  
+##### `.getFirst()` Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
+##### `.getArray()` Returns an array of your ModelObjects.  
+##### `.getStats(mock value).getCount()` returns the COUNT of all found objects in `long`.  
+##### `.getStats(mock value).getSum()` returns the SUM of all found objects specified field in `double`.  
+##### `.getStats(mock value).getMax()` returns the MAX of all found objects specified field in `double`.  
+##### `.getStats(mock value).getMin()` returns the MIN of all found objects specified field in `double`.  
+##### `.getStats(mock value).getMean()` returns the mean of all found objects in specified field `double`.  
+##### `.getStats(mock value).getStddev()` returns the standard deviation of all found objects specified field in `double`.  
+##### `.getCount(mock value)` returns the COUNT of all found objectsin `long`.  
+##### `.getLimResultSet()`  
+##### `.getSelectSQLStatement()` returns the SelectSQLStatement used to query the jdbc. `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
 
-**AND, OR Constraints**
+##### AND, OR Constraints
 
 In NoJPA AND = `NQL.all`, OR = `NQL.any`  
 You create a constraint in a similar fashion as writing where clauses.    
@@ -501,7 +501,7 @@ constraints.add(NQL.has(constraint));
 NQL.Constraint funConstraints = NQL.all(constraints); // (A && 23 && ((Paris || Copenhagen)))
 NQL.search(address).search(funConstraints).getList();
 ```
-**.addFunction()**
+##### .addFunction()
 
 Sometimes you may want to incluence Solr's relevancy scoring to bump up some results higher than others.
 This is done by adding boosting. Simply create a `NQL.Boost` object and pass an `int` to the constructor, this integer will be the boost factor. The higher the number, the higher relevancy score will be granted to objects fulfilling search criteria.
@@ -545,7 +545,7 @@ public interface User extends ModelObjectInterface {
     void setDescription(String description);
 }
 ```
-- @DbStrip  
+##### @DbStrip  
 
 stripItHard = false + stripItSoft = false : then no strip at all  
 stripItHard = false + stripItSoft = true : only replace ' and " to -> \`  
@@ -566,19 +566,19 @@ public interface AppSettings extends `ModelObjectInterface {
 }
 ```
 
-- @SearchField
+##### @SearchField
 
 Mark fields which you want to search by in Solr with this annotation.
 
-- @IndexField
+##### @IndexField
 
 Mark fields which you want to be indexed in Solr with this annotation.
 
-- @Locator
+##### @Locator
 
-- @Printer 
+##### @Printer 
 
-- @Pre/PostLifeCycleListeners
+##### @Pre/PostLifeCycleListeners
 
 ```java
 @Locator(locator = Article.Locator.class)
@@ -662,9 +662,9 @@ public interface Article extends ModelObjectInterface {
 }
 ```
 
-- @MethodListener
-- PreRun()  
-- PostRun()
+##### @MethodListener
+  *PreRun()  
+  *PostRun()
 
 These are user defined methods that are attached to entity lifecycle events and are invoked automatically by JPA when these events occur. 
 
