@@ -1,7 +1,7 @@
 1. [General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)  
 2. [Maven dependencies]()
 3. [Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)  
-4.  [Getting Started]()  
+4.  [Getting Started](#getting-started)  
   * [How to create a ModelObject]()  
   * [How to create the database]()  
   * [How to alter the database, when running in production]()  
