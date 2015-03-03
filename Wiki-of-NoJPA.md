@@ -197,10 +197,8 @@ public class SolrConfig {
 Finally all that left is to create a place where your database will be created. Look in the `Getting Started` section `How to create a database` for an example of this.  
 
 ## Getting Started
- 
-//TODO
 
-  - How to create a ModelObject
+#### How to create a ModelObject?
 
 To create a ModelObject, you simply create an interface which extends `ModelObjectInterface`.   Afterwards you create getters and setters for all the fields you want. Make sure to follow standard Java naming convention. Every time a ModelObject gets created it will get two fields automatically: `objectID`(String) and `creationDate`(Calendar).  
 The example below will result in the creation of a ModelObject with the the fields: `name`, `lastName`, `address`, `objectID`, `creationDate`.  
@@ -246,7 +244,7 @@ public class AddressServiceImpl implements AddressService {
     }
 ```
 
-  - How to create the database
+#### How to create a database?
 
 The creation of the databases is pretty much done with just one line of code:  
 `DatabaseCreator.createDatabase("dk.lessismore.test.model");`  
@@ -331,7 +329,7 @@ So you could use a method like this to save changes to your model objects:
     }
 ```
 
-  - How to search in a SQL - database
+#### How to search in a SQL database?
 
 First of all, you need to "mock" the ModelObject class of the table you want to search in:  
 `User mUser = MQL.mock(User.class);`  
@@ -420,7 +418,7 @@ constraints.add(MQL.has(constraint));
 MQL.Constraint funConstraints = MQL.all(constraints); // (A && 23 && ((Paris || Copenhagen)))
 MQL.select(address).where(funConstraints).getList();
 ```
-  - How to search in a NoSQL - database
+#### How to search in a NoSQL database?
 
 First of all, you need to "mock" the ModelObject class of the table you want to search in:  
 `User mUser = NQL.mock(User.class);`  
@@ -523,7 +521,7 @@ return NQL.search(mArticle).
                 getList();
 ```
 
-  - How to search in an Array
+#### How to search in an Array?
 
 If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` after your mock value getter for SQL and `[NQL.ANY]` for NoSQL.
 
@@ -686,7 +684,7 @@ These are user defined methods that are attached to entity lifecycle events and 
 
 //TODO
 
-## NoJPAMapper
+## NoJpaMapper
 
 //TODO
 
