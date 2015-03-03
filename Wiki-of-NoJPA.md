@@ -14,6 +14,10 @@
 []()  
 []()  
 []()  
+[]()  
+[]()  
+[]()  
+[]()  
 ## General project structure  
 
 The project is always split into two parts: `backend` and `frontend`  
