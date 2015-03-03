@@ -428,8 +428,8 @@ You **must** finish your query chain with one of these methods:
 - `.getStats(mock value).getMean()` returns the mean of all found objects in specified field `double`.  
 - `.getStats(mock value).getStddev()` returns the standard deviation of all found objects specified field in `double`.  
 - `.getCount(mock value)` returns the COUNT of all found objectsin `long`.  
-- `.getLimitResultSet()`  
-- `.getSelectSQLStatement()`  
+- `.getLimResultSet()`  
+- `.getSelectSQLStatement()` returns the SelectSQLStatement used to query the jdbc. `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
 
 **AND, OR Constraints**
 
