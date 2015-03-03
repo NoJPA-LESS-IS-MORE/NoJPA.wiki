@@ -1,5 +1,19 @@
-[General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)
-[Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)
+[General project structure](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#general-project-structure)  
+[Maven dependencies]()
+[Solr configuration](https://github.com/NoJPA-LESS-IS-MORE/NoJPA/wiki/Wiki-of-NoJPA/#solr-configuration)  
+[Getting Started]()  
+[How to create a ModelObject]()  
+[How to create the database]()  
+[How to alter the database, when running in production]()  
+[How to save a ModelObject to a SQL and NoSQL database]()  
+[How to search in a SQL - database]()  
+[MQL Comp]()  
+[.where]()  
+[.whereIn]()  
+[.whereIsNull]()  
+[]()  
+[]()  
+[]()  
 ## General project structure  
 
 The project is always split into two parts: `backend` and `frontend`  
@@ -515,11 +529,15 @@ public interface AppSettings extends `ModelObjectInterface {
 
 - @SearchField
 
+Mark fields which you want to search by in Solr with this annotation.
+
 - @IndexField
 
-- @UrlLocator
+Mark fields which you want to be indexed in Solr with this annotation.
 
-- @UrlPrinter 
+- @Locator
+
+- @Printer 
 
 - @Pre/PostLifeCycleListeners
 
@@ -605,7 +623,9 @@ public interface Article extends ModelObjectInterface {
 }
 ```
 
-- @Pre/PostMethodListeners
+- @MethodListener
+- PreRun()  
+- PostRun()
 
 These are user defined methods that are attached to entity lifecycle events and are invoked automatically by JPA when these events occur. 
 
@@ -625,7 +645,7 @@ These are user defined methods that are attached to entity lifecycle events and 
 
 //TODO
 
-## JSONMapper
+## NoJPAMapper
 
 //TODO
 
