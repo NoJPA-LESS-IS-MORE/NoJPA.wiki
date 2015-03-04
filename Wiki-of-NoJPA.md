@@ -162,11 +162,11 @@ Change the lib dir paths to match the place you have saved solr to.
   <lib dir="../../../dist/" regex="solr-velocity-\d.*\.jar" />
 ```
 
-Also choose where you will store the solr index  
+Also choose where you will store your solr index  
 ```xml
 <dataDir>/raid0/reqxl_index</dataDir>
 ```
-Next create a `NoJPA.properties` file inside your resources folder, here you'll link your ModelObjects to a solr core. It's also comfortable to provide options for database and test data creation during startup or set the option to alter the database that is perhaps already running in production.
+Next create a `NoJPA.properties` file inside your resources folder, here you'll link your ModelObjects to a solr core. It's also comfortable to create parameters here for database and test data creation during startup or set the option to alter the database that is perhaps already running in production.
 
 ```
 createDatabase = true
@@ -178,7 +178,7 @@ userSolr.coreName                   = nojpa
 ```
 
 Afterwards create a `SolrConfig.class` in your config folder (lets say at `backend/src/main/java/test/config/`)  
-Here you'll have provide each of your ModelObjects a solr core. So if we had just one User ModelObject it would look something like this.
+Here you'll have to specify each of your ModelObjects a solr core. So if we had just one User ModelObject it would look like this.
 
 ```java
 @PropertySource("classpath:/NoJpa.properties")
@@ -201,13 +201,13 @@ public class SolrConfig {
     }
 }
 ```
-Finally all that left is to create a place where your database will be created. Look in the `Getting Started` section `How to create a database` for an example of this.  
+Finally all that left is to create a place where your database will be created. Look in the `Getting Started` section [How to create a database](#How-to-create-a-database) for an example of this.  
 
 ## Getting Started
 
 #### How to create a ModelObject?
 
-To create a ModelObject, you simply create an interface which extends `ModelObjectInterface`.   Afterwards you create getters and setters for all the fields you want. Make sure to follow standard Java naming convention. Every time a ModelObject gets created it will get two fields automatically: `objectID`(String) and `creationDate`(Calendar).  
+To create a ModelObject, you simply create an interface which extends `ModelObjectInterface`.   Afterwards you create getters and setters for all the fields you want. Make sure to follow standard Java naming convention. All ModelObject's get two fields automatically: `objectID`(String) and `creationDate`(Calendar).  
 The example below will result in the creation of a ModelObject with the the fields: `name`, `lastName`, `address`, `objectID`, `creationDate`.  
 ``` Java
 public interface User extends ModelObjectInterface {
@@ -251,6 +251,10 @@ public class AddressServiceImpl implements AddressService {
     }
 ```
 
+```java
+addressService.create("Lithuania", "Vilnius", "street 5", "11111");
+```
+
 #### How to create a database?
 
 The creation of the databases is pretty much done with just one line of code:  
@@ -265,9 +269,6 @@ public class InitDatabaseServiceImpl {
 
     @Autowired
     private Environment environment;
-
-    @Autowired
-    private SynonymService synonymService;
 
     @Value("${createDatabase}")
     private boolean createDatabase;
@@ -325,9 +326,9 @@ As seen above you can alter the database also with just one line of code:
 
 #### How to save a ModelObject to a SQL and NoSQL database
 
-Saving (and Updating) in NoJPA is pretty straightforward. Simply use a static method call.  
-- To save in a SQL database: `ModelObjectService.save(modelObject);`  
-- To save in a NoSQL database: `ModelObjectSearchService.put(modelObject);`  
+Saving (and Updating) in NoJPA is pretty straightforward.
+- To save your object inside a SQL table: `ModelObjectService.save(modelObject);`  
+- To put your object to Solr: `ModelObjectSearchService.put(modelObject);`  
 So you could use a method like this to save changes to your model objects:  
 ```Java
     private void save(User user) {
@@ -356,6 +357,12 @@ When writing SQL queries you can use the following to compare values.
 - LIKE  
 - NOT_LIKE  
 
+Examples:
+```java
+MQL.select(mUser).where(mUser.getName(), MQL.Comp.EQUAL, "Bob").getList();
+MQL.select(mUser).where(mUser.getName(), MQL.Comp.LIKE, variable + "%").getList();
+MQL.select(mUser).where(mUser.getAge(), MQL.Comp.GREATER, 18).getList();
+```
 ##### .where
 
 The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
@@ -364,17 +371,21 @@ the mock value argument is your modelObjects field, MQL Comp is a compare instru
 ##### .whereIn  
 
 This allows you to specify multiple values in a WHERE clause.  
-`.whereIn(address.getCity(), "Vilnius", "Copenhagen")`
+`MQL.select(mUser).whereIn(address.getCity(), "Vilnius", "Copenhagen").getList(); // WHERE city = "Vilnius" OR city = "Copenhagen"` 
 
 ##### .whereIsNull  
 
 `.whereIsNull(mock value)`  
 Returns all objects with null values inside the field passed as the argument  
 
+`MQL.select(mUser).whereIsNull(mUser.getName()).getList();`
+
 ##### .whereIsNotNull   
 
 `.whereIsNotNull(mock value)`  
 Returns all objects with not null values inside the field passed as the argument  
+
+`MQL.select(mUser).whereIsNotNull(mUser.getName()).getList();`
 
 ##### .limit   
 
@@ -385,6 +396,13 @@ Or pass the start and end numbers as `int` arguments to return a custom range of
 `.limit(int n, int j)`  
 Returns the objects from n to j.  
 
+```java
+List<User> userList = MQL.select(mUser).
+                where(MQL.any(constraints)).
+                limit(5).
+                getList();
+```
+
 ##### .orderBy   
 `.orderBy(mock value, Order direction)`
 If you want to sort by a certain field pass the field as the first argument, and order direction as the second.  
@@ -392,30 +410,36 @@ Order directions are:
 - `MQL.ORDER.ASC`
 - `MQL.ORDER.DESC`  
 
+```java
+List<User> userList = MQL.select(mUser).
+                where(MQL.any(constraints)).
+                orderBy(mUser.getCity(), MQL.Order.DESC).
+                getList();
+```
 ##### .having  
 
-Works just like SQL HAVING, needs an aggregate function  
-`MQL.select(mUser).whereIn(mUser.getCity(), "Vilnius", "Copenhagen").having("10").getCount();`
+Works just like SQL HAVING.  
+`MQL.select(mTag).having("Insert RAW SQL here").getList();`
 
 ##### Query finishers
 You **must** finish your query chain with one of these methods:  
-#####`.getList()` 
+##### .getList()`
 Returns a list of your ModelObjects.  
-#####`.getFirst()` 
+##### .getFirst()  
 Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
-#####`.getArray()` 
+##### .getArray() 
 Returns an array of your ModelObjects.  
-#####`.getSum(mock value)` 
+##### .getSum(mock value) 
 the method returns the SUM of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
-#####`.getCount(mock value)` 
+##### .getCount(mock value) 
 the method returns the COUNT of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
-#####`.getMax(mock value)` 
+##### .getMax(mock value) 
 the method returns the largest value of the specified field in `double`, `float`, `long` or `int` depending on the argument value type.  
-##### `.getLimResultSet()`  
+##### .getLimResultSet()  
 Returns a LimResultSet. The LimResultSet is a ResultSet wrapper.
-##### `.getSelectSQLStatement()` 
+##### .getSelectSQLStatement() 
 the method returns the jdbc SelectSQLStatement used to query the database.  
-Example: `MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();`
+Example: MQL.select(mTag).where(MQL.all(constraints)).getSelectSQLStatement();
 
 ##### AND, OR Constraints
 
@@ -454,6 +478,12 @@ When writing NoSQL queries you can use the following to compare values.
 - LIKE  
 - NOT_LIKE  
 
+```java
+NQL.search(mUser).search(mUser.getName(), NQL.Comp.EQUAL, "Bob").getList();
+NQL.search(mUser).search(mUser.getName(), NQL.Comp.LIKE, variable + "%").getList();
+NQL.search(mUser).search(mUser.getAge(), NQL.Comp.GREATER, 18).getList();
+```
+
 ##### .search
 
 The usage is pretty intuitive `.where(mock value, MQL Comp, value)`
@@ -464,10 +494,14 @@ the mock value argument is your modelObjects field, MQL Comp is a compare instru
 `.searchIsNull(mock value)`  
 Returns all objects with null values inside the field passed as the argument  
 
+`NQL.search(mUser).searchIsNull(mUser.getName()).getList();`  
+
 ##### .searchIsNotNull   
 
 `.searchIsNotNull(mock value)`  
 Returns all objects with not null values inside the field passed as the argument  
+
+`NQL.search(mUser).searchIsNotNull(mUser.getName()).getList();`  
 
 ##### .limit   
 
@@ -478,6 +512,8 @@ Or pass the start and end numbers as `int` arguments to return a custom range of
 `.limit(int n, int j)`  
 Returns the objects from n to j.  
 
+`NQL.search(mUser).searchIsNull(mUser.getName()).limit(Integer.MAX_VALUE).getList();`
+
 ##### .orderBy   
 `.orderBy(mock value, Order direction)`
 If you want to sort by a certain field pass the field as the first argument, and order direction as the second.  
@@ -487,25 +523,25 @@ Order directions are:
 
 ##### Query finishers
 You **must** finish your query chain with one of these methods:  
-##### `.getList()` 
+##### .getList() 
 Returns a list of your ModelObjects.  
-##### `.getFirst()` 
+##### .getFirst() 
 Returns the first hit, useful if you expect to have an unique entry or always want to get the newest entry (default sorting by `creationDate`).  
-##### `.getArray()` 
+##### .getArray() 
 Returns an array of your ModelObjects.  
-##### `.getStats(mock value).getCount()` 
+##### .getStats(mock value).getCount() 
 The method returns the count of all the selected objects in  `long`.  
-##### `.getStats(mock value).getSum()` 
+##### .getStats(mock value).getSum() 
 The method returns the sum value of the selected field in `double`.  
-##### `.getStats(mock value).getMax()` 
+##### .getStats(mock value).getMax() 
 The method returns the largest value of the selected field in `double`.  
-##### `.getStats(mock value).getMin()` 
+##### .getStats(mock value).getMin() 
 The method returns the smallest value of the selected field in `double`.  
-##### `.getStats(mock value).getMean()` 
+##### .getStats(mock value).getMean() 
 The method returns the mean value of the selected field in `double`.  
-##### `.getStats(mock value).getStddev()` 
+##### .getStats(mock value).getStddev() 
 The method returns the standard deviatian value of the selected field in  `double`.  
-##### `.getCount(mock value)` 
+##### .getCount(mock value) 
 The method returns the count of all the selected objects in  `long`.   
 
 ##### AND, OR Constraints
