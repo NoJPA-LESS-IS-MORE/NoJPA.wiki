@@ -69,6 +69,8 @@ Inside the backend you can find such packages as:
 - `model` All the ModelObjects go here.
 - `spring` Almost always we use spring for our projects, all the spring related configuration goes here.
 - `services` All the services that interact with our database go here.  
+- `utils` static and stateless methods that help do business work go here.  
+- `helper` classes that can be stateful or require an instance to be created go here.  
 
 Inside the frontend we have:
 - `webapp` where you will find `views`, `css`, `js`, `images`, `lib`. 
@@ -619,7 +621,7 @@ The opposite of the @Locator
 -preUpdate()
 -postUpdate()
 
-Example of the @Locator, @Printer, @ModelObjectLifeCycleListener annotations in use:
+Example of @Locator, @Printer, @ModelObjectLifeCycleListener annotations in use:
  
 ```java
 @Locator(locator = Article.Locator.class)
@@ -709,8 +711,6 @@ It's also possible to add a method listener in order to add additional pre or po
 
   -preRun()  
   -postRun()
-
-These are user defined methods that are attached to entity lifecycle events and are invoked automatically by JPA when these events occur. 
 
 ## Project Samples
 
