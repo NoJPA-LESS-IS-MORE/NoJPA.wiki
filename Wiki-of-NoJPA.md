@@ -51,8 +51,8 @@ NoJPA is open source under Apache License 2.0
     * [@IndexField](#@IndexField)  
     * [@Locator](#@Locator)  
     * [@Printer](#@Printer)  
-    * [@LifeCycleListeners](#@LifeCycleListeners)  
-    * [@MethodListeners](#@MethodListeners)  
+    * [@ModelObjectLifeCycleListener](#@ModelObjectLifeCycleListener)  
+    * [@ModelObjectMethodListener](#@ModelObjectMethodListener)  
 6. [Project Samples](#project-samples)  
     * [Simple Address-book](#Simple-Address-book)  
     * [Complex Address-book](#Complex-Address-book)  
@@ -525,7 +525,7 @@ NQL.search(address).search(funConstraints).getList();
 ```
 ##### .addFunction()
 
-Sometimes you may want to incluence Solr's relevancy scoring to bump up some results higher than others.
+Sometimes you may want to influence Solr's relevancy scoring to bump up some results higher than others.
 This is done by adding boosting. Simply create a `NQL.Boost` object and pass an `int` to the constructor, this integer will be the boost factor. The higher the number, the higher relevancy score will be granted to objects fulfilling search criteria.
 
 ```java
@@ -541,6 +541,13 @@ return NQL.search(mArticle).
                 search(NQL.any(descriptionConstraints)).addFunction(descriptionBoost).
                 limit(numberOfArticles).
                 getList();
+```
+
+You can also create a `SolrMathFunction`, which will be added to the end of your solr query. For example
+```java
+NQL.SolrMathFunction solrMathFunction = new SolrMathFunction("&bf=log(relevancy_score)");
+return NQL.search(mArticle).
+                search(NQL.any(constraints)).addFunction(solrMathFunction).getList();
 ```
 
 #### How to search in an Array?
@@ -598,10 +605,22 @@ Mark fields which you want to be indexed in Solr with this annotation.
 
 ##### @Locator
 
+Allows you to find objects by URL, name or something else instead of ID. Useful when you don't want to display objectID's in the URL.
+
 ##### @Printer 
 
-##### @Pre/PostLifeCycleListeners
+The opposite of the @Locator
 
+##### @ModelObjectLifeCycleListener
+
+ Allows you to add additional functionallity to a model objects lifecycle.
+-onNew()
+-onDelete()
+-preUpdate()
+-postUpdate()
+
+Example of the @Locator, @Printer, @ModelObjectLifeCycleListener annotations in use:
+ 
 ```java
 @Locator(locator = Article.Locator.class)
 @Printer(printer = Article.Printer.class)
@@ -684,15 +703,16 @@ public interface Article extends ModelObjectInterface {
 }
 ```
 
-##### @MethodListener
-  *PreRun()  
-  *PostRun()
+##### @ModelObjectMethodListener
+
+It's also possible to add a method listener in order to add additional pre or post run functionality
+
+  -preRun()  
+  -postRun()
 
 These are user defined methods that are attached to entity lifecycle events and are invoked automatically by JPA when these events occur. 
 
 ## Project Samples
-
-//TODO
 
  Simple Address-book
 
