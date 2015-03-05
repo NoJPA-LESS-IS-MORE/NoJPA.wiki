@@ -217,11 +217,11 @@ public interface User extends ModelObjectInterface {
     void setName(String name);
 
     @SearchField
-    User getLastName();
+    String getLastName();
     void setLastName(String lastName);
 
     @SearchField
-    User getAddress();
+    String getAddress();
     void setAddress(String address);
 
 }
