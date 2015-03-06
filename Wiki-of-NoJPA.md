@@ -226,7 +226,7 @@ public interface User extends ModelObjectInterface {
 
 }
 ```
-**Allowed types** inside a ModelObject are `String`, `Enum`, `long`, `double`, `float`, `int` and their respective arrays`[]`.
+**Allowed types** inside a ModelObject are `String`, `Enum`, `long`, `double`, `float`, `int` and arrays of ModelObjects. (In the future also arrays of primitives).
 
 Finally you can have a service class method for creating your model objects. 
 
@@ -600,7 +600,7 @@ NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.
 ## NoJPA Annotations 
 
 ##### @Column   
-This annotation will change the default length of a column. (**Default = 32 chars**)  
+This annotation will change the default length of a column. (**Default = 32 chars for ID's and 255 for Strings**)  
 Simply write how many chars would you like the column to store:  
 `@Column(length = 20000)`  
 This annotation is placed inside your model object interface  
