@@ -662,7 +662,6 @@ Example:
 And now you can call your visitor like this:  
 `searchAgentService.getAllActiveAgents(new SearchAgentNotificationVisitor());`
 
-```
 ## NoJPA Annotations 
 
 ##### @Column   
