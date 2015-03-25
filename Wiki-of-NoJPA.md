@@ -44,6 +44,8 @@ NoJPA is open source under Apache License 2.0
     * [AND, OR Constraints](#and-or-constraints)  
     * [.addFunction()](#addfunction)  
   * [How to search in an Array?](#how-to-search-in-an-array)  
+  * [How to search by ID in NQL?](#how-to-search-by-id-in-nql)
+  * [How to use a visitor in NoJPA?](#how-to-use-a-visitor-in-nojpa)
 5. [NoJPA Annotations](#nojpa-annotations)  
     * [@Column](#column)  
     * [@DbStrip](#dbstrip)  
@@ -588,14 +590,75 @@ return NQL.search(mArticle).
                 search(NQL.any(constraints)).addFunction(solrMathFunction).getList();
 ```
 
-#### How to search in an Array?
+#### How to search in an Array?  
 
 If your ModelObject has an array and you want to search in it simply write `[MQL.ANY]` after your mock value getter for SQL and `[NQL.ANY]` for NoSQL.
 
-Examples:
 ```java
 MQL.select(mTag).where(mTag.getSynonyms()[MQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));
 NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.EQUAL, "tag"));
+```
+#### How to search by ID in NQL?  
+
+Search by ID is almost exactly the same as searching by any other field. The only requirement is that the model object has to have atleast one method call.
+Examples:
+```java
+NQL.search(mPerson).search(mPerson.getObjectID(), NQL.Comp.NOT_EQUAL, prev.getObjectID()).getFirst();
+NQL.search(mPerson).search(mPerson.getAddress(), NQL.Comp.EQUAL, prev.getAddress()).getFirst();
+```
+Here the method calls are `.getObjectID()` and `.getAddress()`
+
+#### How to use a visitor in NoJPA?  
+
+First of all create an inner class in the place you want to use your visitor
+
+Example:
+
+```java
+private class SearchAgentNotificationVisitor implements DbObjectVisitor<SearchAgent> {
+
+        @Override
+        public void visit(SearchAgent searchAgent) {
+            //Do stuff with searchAgents here.
+            //For example send notifications to a large amount of people.
+            //Here you will have access to every individual object returned by your query.
+        }
+
+        @Override
+        public void setDone(boolean b) {
+
+        }
+
+        @Override
+        public boolean getDone() {
+            return false;
+        }
+    }
+```
+
+Then create a new service, or modify an existing one to accept your visitor class as an input argument and return void.
+
+Example: 
+
+```java
+    void getAllActiveAgents(DbObjectVisitor<SearchAgent> visitor);
+    }
+```
+
+Finally, inside the service implementation write your query as you would normally, but finish it with a `.visit(visitor)`.  
+
+Example:
+
+```java
+    public void getAllActiveAgents(DbObjectVisitor<SearchAgent> visitor) {
+        SearchAgent mSearchAgent = MQL.mock(SearchAgent.class);
+        MQL.select(mSearchAgent).where(mSearchAgent.getIsActive(), MQL.Comp.EQUAL, true).where(mSearchAgent.getSearchType(), MQL.Comp.EQUAL, SearchType.DAILYMAIL).orderBy(mSearchAgent.getCreationDate(), MQL.Order.DESC).visit(visitor);
+    }
+```
+
+And now you can call your visitor like this:  
+`searchAgentService.getAllActiveAgents(new SearchAgentNotificationVisitor());`
+
 ```
 ## NoJPA Annotations 
 
