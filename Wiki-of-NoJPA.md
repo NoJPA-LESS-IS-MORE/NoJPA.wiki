@@ -600,13 +600,16 @@ NQL.search(mTag).search(NQL.has(mTag.getSynonyms()[NQL.ANY].getName(), NQL.Comp.
 ```
 #### How to search by ID in NQL?  
 
-Search by ID is almost exactly the same as searching by any other field. The only requirement is that the model object has to have atleast one method call.
+Search by ID is almost exactly the same as searching by any other field. The only requirement is that the model object has to have atleast one method call.  
+
 Examples:
+
 ```java
 NQL.search(mPerson).search(mPerson.getObjectID(), NQL.Comp.NOT_EQUAL, prev.getObjectID()).getFirst();
 NQL.search(mPerson).search(mPerson.getAddress(), NQL.Comp.EQUAL, prev.getAddress()).getFirst();
 ```
-Here the method calls are `.getObjectID()` and `.getAddress()`
+
+Here the required method calls are `.getObjectID()` and `.getAddress()`
 
 #### How to use a visitor in NoJPA?  
 
