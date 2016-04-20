@@ -46,11 +46,11 @@ character_set_server=utf8mb4
 default-character-set = utf8mb4
 ```
 
-## Congrats!
+## Congrats! 😄 
 now you can do:
 ```
 MyModel myModel = ModelObjectService.create(MyModel.class);
-myModel.text("a string with a :smile:");
+myModel.text("a string with a 😄");
 ModelObjectService.save(myModel);
 ```
 
