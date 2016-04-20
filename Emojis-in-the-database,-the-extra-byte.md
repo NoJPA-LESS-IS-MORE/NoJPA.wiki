@@ -17,6 +17,8 @@ utf8mb4 is avaiable after mysql 5.5.3 and need to be configured accordingly on t
 ## if you're still considering to do this, please remember:
 indeces have to take length*4 for utf8mb4 columns (the max bytes possible for the field), which sometimes may go over the 1000 bytes max index size. in such cases you can either reduce the field length or make a partitial index e.g. `CREATE INDEX _IndName ON tbl (longField(200));`
 
+# N.B. before doing anything, make a backup!
+
 # how to make it in NoJPA
 
 - set your db/table/column charset to utf8mb4
