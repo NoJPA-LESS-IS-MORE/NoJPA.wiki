@@ -55,3 +55,12 @@ ModelObjectService.save(myModel);
 ```
 
 # N.B. before doing anything, make a backup!
+
+
+### P.S.
+there's a very nice github project: https://github.com/vdurmont/emoji-java that can filter the special emojis to aliases:
+
+```
+EmojiParser.parseToAliases("a string with a 😄"); 
+// a string with a :smile:
+```
